@@ -1,0 +1,1008 @@
+!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NexusCore Networks</title>
+
+<style>
+
+/* ================= CONFIGURACIÓN GENERAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#020617;
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.logo-img{
+    width:120px;
+    margin-bottom:15px;
+}
+
+.logo h1{
+    color:#38bdf8;
+    font-size:42px;
+}
+
+.logo p{
+    color:#cbd5e1;
+    margin-top:8px;
+}
+
+/* ================= MENÚ ================= */
+
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+nav button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav button:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+/* ================= SECCIONES ================= */
+
+section{
+    display:none;
+    padding:60px 10%;
+    min-height:100vh;
+}
+
+.active{
+    display:block;
+}
+
+.section-title{
+    font-size:42px;
+    color:#38bdf8;
+    margin-bottom:30px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:80vh;
+
+    background:
+    linear-gradient(rgba(2,6,23,0.85), rgba(15,23,42,0.95)),
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    border-radius:20px;
+}
+
+.hero-content{
+    max-width:900px;
+    padding:20px;
+}
+
+.hero-content h2{
+    font-size:60px;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+    line-height:1.7;
+    color:#e2e8f0;
+}
+
+.hero-content button{
+    margin-top:30px;
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-content button:hover{
+    background:white;
+}
+
+/* ================= TARJETAS ================= */
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.card p{
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+/* ================= SERVICIOS ================= */
+
+.servicios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.servicio{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    transition:0.3s;
+    border:1px solid rgba(56,189,248,0.2);
+}
+
+.servicio:hover{
+    transform:translateY(-8px);
+    background:#334155;
+    box-shadow:0 0 20px rgba(56,189,248,0.3);
+}
+
+.servicio h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+/* ================= FORMULARIO ================= */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea,
+select{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+textarea{
+    resize:none;
+    height:130px;
+}
+
+form button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+form button:hover{
+    background:white;
+}
+
+/* ================= PRECIO ================= */
+
+#precioBox{
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid rgba(56,189,248,0.3);
+    text-align:center;
+}
+
+#precioBox h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+#precioTexto{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+}
+
+/* ================= EQUIPO ================= */
+
+.equipo-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.miembro{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.3s;
+    border:1px solid rgba(56,189,248,0.2);
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.miembro:hover{
+    transform:translateY(-10px);
+    background:#334155;
+    box-shadow:0 0 25px rgba(56,189,248,0.3);
+}
+
+.miembro img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #38bdf8;
+    margin-bottom:20px;
+}
+
+.miembro h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.miembro span{
+    display:block;
+    color:#94a3b8;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.miembro p{
+    color:#e2e8f0;
+    line-height:1.6;
+}
+
+/* ================= PDF ================= */
+
+iframe{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .logo-img{
+        width:90px;
+    }
+
+    .logo h1{
+        font-size:30px;
+    }
+
+    nav button{
+        width:100%;
+    }
+
+    section{
+        padding:40px 6%;
+    }
+
+    .section-title{
+        font-size:32px;
+        text-align:center;
+    }
+
+    .hero{
+        height:auto;
+        padding:60px 20px;
+    }
+
+    .hero-content h2{
+        font-size:38px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .hero-content button{
+        width:100%;
+    }
+
+    .servicios{
+        grid-template-columns:1fr;
+    }
+
+    .equipo-grid{
+        grid-template-columns:1fr;
+    }
+
+    iframe{
+        height:400px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <!-- TU LOGO -->
+        <img src="logoooo.jpg" class="logo-img">
+
+        <h1>NexusCore Networks</h1>
+
+        <p>
+            Infraestructura • Redes • Seguridad • Soporte Empresarial
+        </p>
+
+    </div>
+
+    <nav>
+        <button onclick="mostrar('inicio')">Inicio</button>
+        <button onclick="mostrar('quienes')">Quiénes Somos</button>
+        <button onclick="mostrar('ofrecemos')">Servicios</button>
+        <button onclick="mostrar('formulario')">Cotización</button>
+        <button onclick="mostrar('equipo')">Equipo</button>
+        <button onclick="mostrar('normas')">Normatividad</button>
+		<button onclick="mostrar('redes')">Redes Sociales</button>
+    </nav>
+
+</header>
+
+<!-- ================= INICIO ================= -->
+
+<section id="inicio" class="active">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h2>“Tu red no falla, porque nosotros no fallamos”</h2>
+
+            <p>
+                En NexusCore Networks impulsamos la conectividad y
+                seguridad de tu empresa con soluciones tecnológicas
+                modernas, eficientes y confiables.
+            </p>
+
+            <p>
+                Especialistas en infraestructura, redes empresariales,
+                mantenimiento, soporte técnico y seguridad digital,
+                brindando atención profesional y personalizada para
+                cada necesidad.
+            </p>
+
+           
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= QUIÉNES SOMOS ================= -->
+
+<section id="quienes">
+
+    <h2 class="section-title">Quiénes Somos</h2>
+
+    <div class="card">
+
+        <p>
+           Somos una empresa dedicada a brindar soluciones integrales en infraestructura y servicios de redes para empresas que requieren una conectividad segura, estable y eficiente en todas sus áreas de trabajo. Nuestro enfoque está orientado a organizaciones con múltiples sucursales y plataformas digitales, como Coppel, que necesitan mantener una comunicación constante y un funcionamiento tecnológico de alto rendimiento. Contamos con un equipo comprometido y capacitado en instalación, configuración, mantenimiento y optimización de redes empresariales, trabajando con tecnologías modernas que permiten mejorar la velocidad, seguridad y estabilidad de las conexiones. Nuestro objetivo es ayudar a las empresas a fortalecer su infraestructura tecnológica mediante soluciones confiables que faciliten la operación diaria, el intercambio de información y la continuidad de sus servicios. 
+        </p>
+
+        <br>
+
+        <p>
+            Además de ofrecer soporte técnico especializado, buscamos crear relaciones de confianza con nuestros clientes mediante atención personalizada, monitoreo constante y propuestas innovadoras adaptadas a las necesidades de cada empresa. Nos caracterizamos por nuestra responsabilidad, compromiso y capacidad para resolver problemas tecnológicos de manera rápida y eficiente.
+        </p>
+
+        <br><br>
+
+        <!-- MISIÓN -->
+
+        <h3 style="
+            color:#38bdf8;
+            margin-bottom:15px;
+            font-size:28px;
+        ">
+            Misión
+        </h3>
+
+        <p>
+            Nuestra misión es brindar soluciones tecnológicas y servicios de redes empresariales de alta calidad que permitan a nuestros clientes mantener una conectividad eficiente, segura y estable entre sus sucursales, sistemas y plataformas digitales, ofreciendo soporte técnico confiable, mantenimiento preventivo y correctivo, así como infraestructura moderna que contribuya al crecimiento y productividad de las empresas, garantizando que cada organización cuente con herramientas tecnológicas capaces de mejorar su comunicación, optimizar procesos y fortalecer la seguridad de su información, trabajando con compromiso, innovación y profesionalismo para convertirnos en un aliado estratégico en el desarrollo tecnológico de nuestros clientes. 
+        </p>
+
+        <br><br>
+
+        <!-- VISIÓN -->
+
+        <h3 style="
+            color:#38bdf8;
+            margin-bottom:15px;
+            font-size:28px;
+        ">
+            Visión
+        </h3>
+
+        <p>
+            Ser una empresa líder en servicios de redes e infraestructura tecnológica a nivel nacional, reconocida por la calidad, innovación y eficiencia de nuestras soluciones. Buscamos posicionarnos como una de las mejores opciones en el sector tecnológico, ofreciendo servicios que respondan a las necesidades actuales y futuras de las empresas. Aspiramos a crecer constantemente mediante la implementación de nuevas tecnologías, la capacitación continua de nuestro equipo y el fortalecimiento de relaciones de confianza con nuestros clientes. Nuestra visión es contribuir al desarrollo digital de las organizaciones, proporcionando redes seguras, rápidas y confiables que impulsen la productividad y competitividad empresarial. 
+        </p>
+
+        <br><br>
+
+        <!-- POLÍTICA DE CALIDAD -->
+
+        <h3 style="
+            color:#38bdf8;
+            margin-bottom:15px;
+            font-size:28px;
+        ">
+            Política de Calidad
+        </h3>
+
+        <p>
+            La política de calidad de Nexuscore Networks está enfocada en brindar soluciones integrales en redes e infraestructura tecnológica con altos estándares de calidad, seguridad y eficiencia, garantizando la satisfacción de nuestros clientes mediante servicios confiables, innovadores y adaptados a las necesidades de cada empresa. Nos comprometemos a proporcionar servicios de instalación, configuración, mantenimiento y soporte técnico de manera profesional y oportuna, asegurando conexiones seguras, estables y eficientes que contribuyan al correcto funcionamiento de las operaciones empresariales. Asimismo, mantenemos una atención personalizada y una comunicación constante con nuestros clientes para responder de forma rápida y efectiva a sus necesidades, implementando tecnologías modernas y procesos de mejora continua que fortalezcan la calidad de nuestros servicios.
+        </p>
+		
+		<p>
+          Fomentamos la capacitación continua de nuestro equipo de trabajo para asegurar un alto nivel técnico y profesional, actuando siempre con responsabilidad, honestidad y compromiso en cada proyecto realizado, cumpliendo con las normas y lineamientos aplicables en materia de infraestructura tecnológica, seguridad informática y servicio empresarial, con el objetivo de consolidarnos como un aliado estratégico confiable que impulse la productividad, competitividad y crecimiento de nuestros clientes.
+		  </p>
+
+        <br><br>
+
+        <!-- VALORES -->
+
+        <h3 style="
+            color:#38bdf8;
+            margin-bottom:20px;
+            font-size:28px;
+        ">
+            Valores
+        </h3>
+
+        <div class="servicios">
+
+            <div class="servicio">
+                <h3>Responsabilidad:</h3>
+                <p>
+                     Cumplimos con cada proyecto, instalación y servicio de mantenimiento de manera eficiente y profesional.
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Compromiso</h3>
+                <p>
+                    Trabajamos con dedicación para satisfacer las necesidades de cada empresa, brindando atención constante y soluciones efectivas. 
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Innovación</h3>
+                <p>
+                     Implementamos tecnologías modernas para mejorar el rendimiento y seguridad de las redes empresariales. .
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Trabajo en equipo</h3>
+                <p>
+                  Fomentamos la colaboración y comunicación para alcanzar mejores resultados. 
+                </p>
+            </div>
+			 <div class="servicio">
+                <h3>Calidad</h3>
+                <p>
+                    Garantizamos servicios confiables, seguros y eficientes. 
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Honestidad</h3>
+                <p>
+                    Actuamos con transparencia, ética y profesionalismo. 
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Seguridad</h3>
+                <p>
+                     Protegemos la información y la infraestructura tecnológica de las empresas. 
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Mejora continua</h3>
+                <p>
+                 Nos capacitamos constantemente para adaptarnos a los avances tecnológicos
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+
+<section id="ofrecemos">
+
+    <h2 class="section-title">Nuestros Servicios</h2>
+
+    <div class="servicios">
+
+        <div class="servicio">
+            <h3>🌐 Redes Empresariales</h3>
+            <p>Instalación y configuración de redes corporativas modernas.</p>
+        </div>
+
+        <div class="servicio">
+            <h3>🛠️ Soporte Técnico</h3>
+            <p>Mantenimiento preventivo y correctivo de equipos tecnológicos.</p>
+        </div>
+
+        <div class="servicio">
+            <h3>🔒 Seguridad Informática</h3>
+            <p>Protección de información y monitoreo de amenazas digitales.</p>
+        </div>
+
+        <div class="servicio">
+            <h3>☁️ Cloud Networking</h3>
+            <p>Administración y optimización de infraestructura en la nube.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= COTIZACIÓN ================= -->
+
+<section id="formulario">
+
+    <h2 class="section-title">Solicita una Cotización</h2>
+
+    <div class="card">
+
+        <form onsubmit="enviarWhatsApp(); return false;">
+
+            <input 
+                type="text"
+                id="nombre"
+                placeholder="Nombre completo"
+                required
+            >
+
+            <input 
+                type="email"
+                id="correo"
+                placeholder="Correo electrónico"
+                required
+            >
+
+            <input 
+                type="text"
+                id="empresa"
+                placeholder="Empresa"
+                required
+            >
+
+            <select 
+                id="servicio"
+                onchange="calcularPrecio()"
+                required
+            >
+
+                <option value="">
+                    Selecciona un servicio
+                </option>
+
+                <option value="3500">
+                    Redes Empresariales - $3,500 MXN
+                </option>
+
+                <option value="2500">
+                    Soporte Técnico - $2,500 MXN
+                </option>
+
+                <option value="4500">
+                    Seguridad Informática - $4,500 MXN
+                </option>
+
+                <option value="5000">
+                    Cloud Networking - $5,000 MXN
+                </option>
+
+            </select>
+
+            <div id="precioBox">
+
+                <h3>Precio estimado</h3>
+
+                <p id="precioTexto">
+                    $0 MXN
+                </p>
+
+            </div>
+
+            <textarea 
+                id="mensaje"
+                placeholder="Describe el servicio que necesitas">
+            </textarea>
+
+            <button type="submit">
+                📲 Enviar Cotización por WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================= EQUIPO ================= -->
+
+<section id="equipo">
+
+    <h2 class="section-title">Nuestro Equipo</h2>
+
+    <div class="equipo-grid">
+
+        <div class="miembro">
+            <img src="alexa.jpg">
+            <h3>Alexa Ávalos Ramírez</h3>
+            <span>Administración y Gestión</span>
+            <p>Encargada de administración y gestión empresarial.</p>
+        </div>
+
+        <div class="miembro">
+            <img src="julieta.jpg">
+            <h3>Julieta Marlen Castro Curiel</h3>
+            <span>Coordinación de Proyectos</span>
+            <p>Responsable de supervisión y logística tecnológica.</p>
+        </div>
+
+        <div class="miembro">
+            <img src="jhonatan.jpg">
+            <h3>Jhonatan Alejandro Hernández</h3>
+            <span>Especialista en Redes</span>
+            <p>Experto en conectividad y cableado estructurado.</p>
+        </div>
+
+        <div class="miembro">
+            <img src="francisco.jpg">
+            <h3>Francisco Alexander Luna</h3>
+            <span>Soporte Técnico</span>
+            <p>Especialista en mantenimiento tecnológico empresarial.</p>
+        </div>
+
+        <div class="miembro">
+            <img src="rosita.jpg">
+            <h3>Rosita Guadalupe Pineda</h3>
+            <span>Infraestructura Tecnológica</span>
+            <p>Administración y monitoreo de infraestructura.</p>
+        </div>
+
+        <div class="miembro">
+            <img src="dulce.jpg">
+            <h3>Dulce Evelin Sandoval</h3>
+            <span>Seguridad Informática</span>
+            <p>Protección digital y monitoreo de seguridad.</p>
+        </div>
+
+        <div class="miembro">
+            <img src="tapia.jpg">
+            <h3>Daniel Trinidad Tapia</h3>
+            <span>Desarrollo y Monitoreo</span>
+            <p>Optimización y monitoreo de sistemas tecnológicos.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= NORMATIVIDAD ================= -->
+
+<section id="normas">
+
+    <h2 class="section-title">Normatividad</h2>
+
+    <div class="card">
+
+        <p>
+            Consulta nuestro documento oficial de normatividad,
+            políticas empresariales y estándares tecnológicos.
+        </p>
+
+        <br><br>
+
+        <iframe 
+            src="normatividad.pdf"
+            width="100%"
+            height="600px">
+        </iframe>
+
+        <br><br>
+
+        <a href="normatividad.pdf" download>
+
+            <button style="
+                padding:15px 25px;
+                border:none;
+                border-radius:10px;
+                background:#38bdf8;
+                color:#0f172a;
+                font-weight:bold;
+                cursor:pointer;
+                font-size:16px;
+            ">
+                📄 Descargar PDF
+            </button>
+
+        </a>
+
+    </div>
+
+</section>
+<!-- ================= REDES SOCIALES ================= -->
+
+<section id="redes">
+
+    <h2 class="section-title">Redes Sociales</h2>
+
+    <div class="servicios">
+
+        <!-- TIKTOK -->
+        <div class="servicio" style="text-align:center;">
+
+            <h3>🎵 TikTok</h3>
+
+            <p>
+                Síguenos para conocer contenido tecnológico,
+                tips de redes y proyectos empresariales.
+            </p>
+
+            <br>
+
+            <a 
+                href="https://www.tiktok.com/@nexuscore.network?_r=1&_t=ZS-95mQ8eeEVZF"
+                target="_blank"
+            >
+
+                <button style="
+                    padding:12px 25px;
+                    border:none;
+                    border-radius:10px;
+                    background:#38bdf8;
+                    color:#0f172a;
+                    font-weight:bold;
+                    cursor:pointer;
+                ">
+                    Ir a TikTok
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- FACEBOOK -->
+        <div class="servicio" style="text-align:center;">
+
+            <h3>📘 Facebook</h3>
+
+            <p>
+                Mantente informado sobre nuestros servicios,
+                promociones y soporte empresarial.
+            </p>
+
+            <br>
+
+            <a 
+                href="https://www.facebook.com/share/18bw6q5Zgq/"
+                target="_blank"
+            >
+
+                <button style="
+                    padding:12px 25px;
+                    border:none;
+                    border-radius:10px;
+                    background:#38bdf8;
+                    color:#0f172a;
+                    font-weight:bold;
+                    cursor:pointer;
+                ">
+                    Ir a Facebook
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- INSTAGRAM -->
+        <div class="servicio" style="text-align:center;">
+
+            <h3>📸 Instagram</h3>
+
+            <p>
+                Descubre proyectos, infraestructura tecnológica
+                y contenido visual de NexusCore Networks.
+            </p>
+
+            <br>
+
+            <a 
+                href="https://www.instagram.com/nexuscore_networks_?igsh=N3o1dHV3MDJnNXFo"
+                target="_blank"
+            >
+
+                <button style="
+                    padding:12px 25px;
+                    border:none;
+                    border-radius:10px;
+                    background:#38bdf8;
+                    color:#0f172a;
+                    font-weight:bold;
+                    cursor:pointer;
+                ">
+                    Ir a Instagram
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <p>
+        ©️ 2026 NexusCore Networks | Todos los derechos reservados
+    </p>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function mostrar(seccionID){
+
+    var secciones = document.querySelectorAll("section");
+
+    for(var i = 0; i < secciones.length; i++){
+        secciones[i].style.display = "none";
+    }
+
+    document.getElementById(seccionID).style.display = "block";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+function calcularPrecio(){
+
+    var servicio = document.getElementById("servicio").value;
+
+    var precioTexto = document.getElementById("precioTexto");
+
+    if(servicio == ""){
+        precioTexto.innerHTML = "$0 MXN";
+    }
+    else{
+        precioTexto.innerHTML = "$" + servicio + " MXN";
+    }
+}
+
+function enviarWhatsApp(){
+
+    var nombre = document.getElementById("nombre").value;
+
+    var correo = document.getElementById("correo").value;
+
+    var empresa = document.getElementById("empresa").value;
+
+    var servicio = document.getElementById("servicio");
+
+    var servicioTexto =
+    servicio.options[servicio.selectedIndex].text;
+
+    var precio =
+    document.getElementById("precioTexto").innerHTML;
+
+    var mensaje =
+    document.getElementById("mensaje").value;
+
+    /* CAMBIA ESTE NÚMERO */
+    var telefono = "525615408231";
+
+    var texto =
+    "🌐 NexusCore Networks %0A%0A" +
+
+    "👤 Nombre: " + nombre + "%0A" +
+
+    "📧 Correo: " + correo + "%0A" +
+
+    "🏢 Empresa: " + empresa + "%0A" +
+
+    "🛠️ Servicio: " + servicioTexto + "%0A" +
+
+    "💰 Precio: " + precio + "%0A%0A" +
+
+    "📝 Descripción:%0A" + mensaje;
+
+    var url =
+    "https://wa.me/" + telefono + "?text=" + texto;
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
